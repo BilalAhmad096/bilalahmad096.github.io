@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Games | Bilal Ahmad</title>
-  <meta name="description" content="Play Grid Balancer: run a power grid for a day, dispatching gas, pumped hydro and a peaker to keep the frequency at 50 Hz as wind, sun and demand change." />
+  <meta name="description" content="Browser games: run a power grid for a day and keep the frequency at 50 Hz in Grid Balancer, or play tic-tac-toe against the computer or a friend." />
   <link rel="canonical" href="https://mintorian.com/games/" />
 
   <!-- Favicon / App Icons -->
@@ -26,7 +26,7 @@
 
   <link rel="stylesheet" href="/css/styles.css?v=20260903-1">
   <link rel="stylesheet" href="/css/custom.css?v=20260917-1">
-  <link rel="stylesheet" href="/css/games.css?v=20261124-2">
+  <link rel="stylesheet" href="/css/games.css?v=20261129-1">
   <!-- AOS CSS -->
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 
@@ -35,7 +35,7 @@
   <meta property="og:site_name" content="Bilal Ahmad" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:title" content="Games | Bilal Ahmad" />
-  <meta property="og:description" content="Play Grid Balancer: run a power grid for a day, dispatching gas, pumped hydro and a peaker to keep the frequency at 50 Hz as wind, sun and demand change." />
+  <meta property="og:description" content="Browser games: run a power grid for a day and keep the frequency at 50 Hz in Grid Balancer, or play tic-tac-toe against the computer or a friend." />
   <meta property="og:url" content="https://mintorian.com/games/" />
   <meta property="og:image" content="https://mintorian.com/image/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -45,7 +45,7 @@
   <meta name="twitter:site" content="@ahmadbilal096" />
   <meta name="twitter:creator" content="@ahmadbilal096" />
   <meta name="twitter:title" content="Games | Bilal Ahmad" />
-  <meta name="twitter:description" content="Play Grid Balancer: run a power grid for a day, dispatching gas, pumped hydro and a peaker to keep the frequency at 50 Hz as wind, sun and demand change." />
+  <meta name="twitter:description" content="Browser games: run a power grid for a day and keep the frequency at 50 Hz in Grid Balancer, or play tic-tac-toe against the computer or a friend." />
   <meta name="twitter:image" content="https://mintorian.com/image/og-image.png" />
   <meta name="twitter:image:alt" content="Bilal Ahmad, PhD researcher in power systems and machine learning at the University of Bath" />
 
@@ -59,7 +59,7 @@
         "@id": "https://mintorian.com/games/#webpage",
         "url": "https://mintorian.com/games/",
         "name": "Games | Bilal Ahmad",
-        "description": "Play Grid Balancer: run a power grid for a day, dispatching gas, pumped hydro and a peaker to keep the frequency at 50 Hz as wind, sun and demand change.",
+        "description": "Browser games: run a power grid for a day and keep the frequency at 50 Hz in Grid Balancer, or play tic-tac-toe against the computer or a friend.",
         "isPartOf": {
           "@id": "https://mintorian.com/#website"
         },
@@ -257,6 +257,43 @@
               plan for the surge of kettles at half-time.</p>
           </details>
         </article>
+
+        <article class="game-card" id="tic-tac-toe">
+          <h2 class="game-card__title">Tic-tac-toe</h2>
+          <p class="game-card__lede">Get three in a row before the other side does. Play the computer, or someone next to
+            you on the same screen. On hard, a draw is the best you can do.</p>
+
+          <div class="gb-setup">
+            <fieldset class="gb-levels">
+              <legend class="gb-levels__legend">Opponent</legend>
+              <label class="gb-level"><input type="radio" name="ttt-mode" value="easy"> <span>Easy</span></label>
+              <label class="gb-level"><input type="radio" name="ttt-mode" value="medium" checked> <span>Medium</span></label>
+              <label class="gb-level"><input type="radio" name="ttt-mode" value="hard"> <span>Hard</span></label>
+              <label class="gb-level"><input type="radio" name="ttt-mode" value="two"> <span>Two players</span></label>
+            </fieldset>
+            <button type="button" class="gb-button" id="ttt-again">Restart round</button>
+          </div>
+
+          <p class="ttt-status" id="ttt-status" role="status"></p>
+
+          <div class="ttt-board" role="group" aria-label="Tic-tac-toe board">
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+          </div>
+
+          <dl class="ttt-score">
+            <div><dt id="ttt-label-x">You (X)</dt><dd id="ttt-score-x">0</dd></div>
+            <div><dt>Draws</dt><dd id="ttt-score-draw">0</dd></div>
+            <div><dt id="ttt-label-o">Computer (O)</dt><dd id="ttt-score-o">0</dd></div>
+          </dl>
+        </article>
       </div>
     </section>
   </main>
@@ -315,6 +352,7 @@
   <script src="/js/aos-setup.js?v=20260827-2" defer></script>
 
   <script type="module" src="/js/grid-balancer.js?v=20261124-1"></script>
+  <script type="module" src="/js/tic-tac-toe.js?v=20261129-1"></script>
 
   <script src="/js/backtotop.js?v=20260829-1" defer></script>
   <script src="/js/assistant-loader.js?v=20260915-1" defer></script>

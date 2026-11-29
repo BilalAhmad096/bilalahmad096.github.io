@@ -1,5 +1,5 @@
 /* =====================================================
-   Games page (/games/): Grid Balancer.
+   Games page (/games/): Grid Balancer and tic-tac-toe.
    Built on the site tokens in custom.css, and on the
    fuel colours the GB grid panel on the home page uses.
 ===================================================== */
@@ -489,6 +489,83 @@
 .gb-howto ul{ padding-left:20px; }
 .gb-howto li + li{ margin-top:4px; }
 
+/* =====================================================
+   Tic-tac-toe
+===================================================== */
+.game-card + .game-card{ margin-top:24px; }
+
+.ttt-status{
+  margin:18px 0 12px;
+  text-align:center;
+  font-size:17px;
+  font-weight:600;
+  color:var(--ink);
+}
+
+.ttt-board{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:8px;
+  width:min(100%, 360px);
+  margin:0 auto;
+}
+
+.ttt-cell{
+  aspect-ratio:1;
+  min-width:0;
+  padding:0;
+  border:0;
+  border-radius:var(--radius-md);
+  font-family:linetoBold, system-ui;
+  font-size:clamp(40px, 12vw, 60px);
+  line-height:1;
+  color:var(--ink);
+  background:var(--ring);
+  cursor:pointer;
+  transition:background-color .18s ease;
+}
+
+.ttt-cell[data-mark="X"]{ color:var(--accent); }
+.ttt-cell[data-mark="O"]{ color:var(--fuel-gas); }
+.ttt-cell[aria-disabled="true"]{ cursor:default; }
+.ttt-cell[aria-disabled="false"]:hover{ background:var(--gh-level-1); }
+
+.ttt-cell:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+.ttt-cell.is-winning{
+  color:#fff;
+  background:var(--accent);
+}
+
+.ttt-cell.is-winning[data-mark="O"]{ background:var(--fuel-gas); }
+
+.ttt-score{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  width:min(100%, 360px);
+  margin:16px auto 0;
+  text-align:center;
+}
+
+.ttt-score div{ flex:1; }
+
+.ttt-score dt{
+  font-size:13px;
+  color:var(--ink-muted);
+}
+
+.ttt-score dd{
+  margin:0;
+  font-family:linetoBold, system-ui;
+  font-size:22px;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+}
+
 @media (max-width:640px){
   .game-card{ padding:16px; }
   .gb-hud{ grid-template-columns:1fr 1.5fr 1fr; gap:6px; }
@@ -501,8 +578,13 @@
   .gb-level span{ padding:8px 12px; }
 }
 
+@media (max-width:360px){
+  #tic-tac-toe .gb-level span{ padding:8px 8px; font-size:14px; }
+}
+
 @media (prefers-reduced-motion: reduce){
   .gb-level span,
   .gb-button,
-  .gb-toggle{ transition:none; }
+  .gb-toggle,
+  .ttt-cell{ transition:none; }
 }

@@ -77,7 +77,7 @@ test('every level only ever plays a free cell, and an unknown level is refused',
   assert.throws(() => chooseMove(board, 'O', 'expert'), /unknown level/);
 });
 
-test('the game has its own page', () => {
+test('the game has its own page, and the updates page links to it', () => {
   const page = readFileSync(new URL('../games/tic-tac-toe/index.html', import.meta.url), 'utf8');
   assert.match(page, /id="tic-tac-toe"/);
   assert.match(page, /src="\/js\/tic-tac-toe\.js\?v=/);
@@ -85,6 +85,8 @@ test('the game has its own page', () => {
   for (const mode of ['easy', 'medium', 'hard', 'two']) {
     assert.ok(page.includes(`name="ttt-mode" value="${mode}"`), mode);
   }
+  const updates = readFileSync(new URL('../updates/index.html', import.meta.url), 'utf8');
+  assert.match(updates, /<a href="\/games\/tic-tac-toe\/">/);
 });
 
 test('the games page lists each game once and plays neither itself', () => {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastVerified": "2026-11-24",
+  "lastVerified": "2026-11-29",
   "subject": "Bilal Ahmad",
   "publicOnly": true,
   "description": "Verified public-profile knowledge used by Ask Mintorian. Records are authored from the Mintorian website and the public CV included in this repository.",
@@ -286,6 +286,18 @@
       "details": ["DOI: 10.1109/i2ct45611.2019.9033670"],
       "keywords": ["publication", "paper", "review", "thyristor", "grid-tied inverter", "solar pv", "i2ct", "2019"],
       "source": { "label": "Publications, I2CT 2019", "url": "https://doi.org/10.1109/i2ct45611.2019.9033670" },
+      "status": "verified"
+    },
+    {
+      "id": "tic-tac-toe",
+      "category": "PROJECTS",
+      "crossListedIn": ["UPDATES"],
+      "announcementMonth": "2026-11",
+      "title": "Tic-tac-toe",
+      "summary": "The November 2026 professional update announced tic-tac-toe, a browser game that visitors can play against the computer or against a second player on the same screen.",
+      "details": ["The computer plays at three levels: easy, medium and hard. On hard it cannot be beaten, so a draw is the best result.", "It is one of two games on the Games page, alongside Grid Balancer."],
+      "keywords": ["tic-tac-toe", "tic tac toe", "tictactoe", "noughts and crosses", "games page", "game", "games", "play", "professional update"],
+      "source": { "label": "Tic-tac-toe", "url": "/games/tic-tac-toe/" },
       "status": "verified"
     },
     {

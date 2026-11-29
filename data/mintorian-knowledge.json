@@ -17,7 +17,7 @@
     { "id": "publications", "label": "Publications", "url": "/publications/" },
     { "id": "updates", "label": "Updates", "url": "/updates/" },
     { "id": "tools", "label": "Market Explorer", "url": "/tools/" },
-    { "id": "games", "label": "Grid Balancer", "url": "/games/" },
+    { "id": "games", "label": "Games", "url": "/games/" },
     { "id": "contact", "label": "Email Bilal", "url": "mailto:connect@mintorian.com" }
   ],
   "categoryCoverage": {
@@ -297,7 +297,7 @@
       "summary": "The November 2026 professional update announced Grid Balancer, a browser game on the Games page in which the player runs a simplified power grid for a day and keeps the frequency close to 50 Hz.",
       "details": ["Players dispatch gas power stations, pumped hydro and a gas peaker, and can curtail wind, while a battery responds to frequency automatically. The game is a simplification for teaching and fun, not a model of the real GB system."],
       "keywords": ["grid balancer", "games page", "game", "play", "frequency", "50 hz", "power grid game", "professional update"],
-      "source": { "label": "Grid Balancer", "url": "/games/" },
+      "source": { "label": "Grid Balancer", "url": "/games/grid-balancer/" },
       "status": "verified"
     },
     {

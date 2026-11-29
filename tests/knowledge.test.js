@@ -57,7 +57,7 @@ test("current jobs, professional news and the travel count answer visitor questi
   }
   assert.match(getProjectDetails({ project_name: "pip install mintorian" }).results[0].summary, /version 0\.1\.0/);
   assert.equal(getProjectDetails({ project_name: "Market Explorer" }).results[0].source.url, "/tools/");
-  assert.equal(getProjectDetails({ project_name: "Grid Balancer" }).results[0].source.url, "/games/");
+  assert.equal(getProjectDetails({ project_name: "Grid Balancer" }).results[0].source.url, "/games/grid-balancer/");
   assert.match(searchKnowledgeBase({ query: "How many continents?", limit: 1 }).results[0].summary, /22 countries across four continents/);
 });
 

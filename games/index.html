@@ -26,7 +26,7 @@
 
   <link rel="stylesheet" href="/css/styles.css?v=20260903-1">
   <link rel="stylesheet" href="/css/custom.css?v=20260917-1">
-  <link rel="stylesheet" href="/css/games.css?v=20261129-1">
+  <link rel="stylesheet" href="/css/games.css?v=20261129-2">
   <!-- AOS CSS -->
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 
@@ -133,167 +133,25 @@
       <div class="container">
         <h1 class="section-title" data-aos="fade-up">Games</h1>
 
-        <article class="game-card" id="grid-balancer" data-state="steady">
-          <h2 class="game-card__title">Grid Balancer</h2>
-          <p class="game-card__lede">Run a power grid for a day. Demand rises and falls, the wind and the sun come and
-            go, and every moment the power going in has to match the power coming out. When it doesn't, the frequency
-            drifts away from 50 Hz. Keep it close and keep the lights on until midnight.</p>
-
-          <div class="gb-setup">
-            <fieldset class="gb-levels">
-              <legend class="gb-levels__legend">Weather</legend>
-              <label class="gb-level"><input type="radio" name="gb-level" value="calm" checked> <span>Calm</span></label>
-              <label class="gb-level"><input type="radio" name="gb-level" value="windy"> <span>Windy</span></label>
-              <label class="gb-level"><input type="radio" name="gb-level" value="storm"> <span>Storm</span></label>
-            </fieldset>
-            <div class="gb-setup__actions">
-              <button type="button" class="gb-button" id="gb-start">Start the day</button>
-              <button type="button" class="gb-button gb-button--ghost" id="gb-pause" aria-pressed="false">Pause</button>
+        <div class="pub-list">
+          <article class="pub-item game-item" data-aos="fade-up">
+            <img src="/image/game-grid-balancer.svg" alt="" class="pub-icon">
+            <div>
+              <h2 class="pub-title"><a class="game-item__link" href="/games/grid-balancer/">Grid Balancer</a></h2>
+              <div class="pub-type">One player · three minutes</div>
+              <p class="game-item__text">Run a power grid for a day. Dispatch gas, pumped hydro and a peaker as demand, wind and sun change, and keep the frequency close to 50 Hz until midnight.</p>
             </div>
-          </div>
-          <p class="gb-seed" id="gb-seed"></p>
+          </article>
 
-          <div class="gb-hud">
-            <div class="gb-hud__item">
-              <span class="gb-hud__label">Time</span>
-              <span class="gb-hud__value" id="gb-clock">00:00</span>
+          <article class="pub-item game-item" data-aos="fade-up">
+            <img src="/image/game-tic-tac-toe.svg" alt="" class="pub-icon">
+            <div>
+              <h2 class="pub-title"><a class="game-item__link" href="/games/tic-tac-toe/">Tic-tac-toe</a></h2>
+              <div class="pub-type">One or two players · a minute</div>
+              <p class="game-item__text">Get three in a row before the other side does. Play the computer at three levels, or someone next to you on the same screen.</p>
             </div>
-            <div class="gb-hud__item gb-hud__item--freq">
-              <span class="gb-hud__label">Frequency</span>
-              <span class="gb-hud__value" id="gb-freq">50.00 Hz</span>
-              <span class="gb-hud__state" id="gb-state">Ready</span>
-            </div>
-            <div class="gb-hud__item">
-              <span class="gb-hud__label">Score</span>
-              <span class="gb-hud__value" id="gb-score">0</span>
-            </div>
-          </div>
-
-          <div class="gb-gauge" aria-hidden="true">
-            <div class="gb-gauge__track">
-              <span class="gb-gauge__marker" id="gb-marker"></span>
-            </div>
-            <div class="gb-gauge__scale"><span>49.0</span><span>49.5</span><span>50.0</span><span>50.5</span><span>51.0</span></div>
-          </div>
-          <canvas class="gb-trace" id="gb-trace" role="img" aria-label="Frequency over the last fifteen seconds"></canvas>
-
-          <div class="gb-balance">
-            <div><span class="gb-balance__label">Demand</span> <strong id="gb-demand">0.0 GW</strong></div>
-            <div><span class="gb-balance__label">Supply</span> <strong id="gb-supply">0.0 GW</strong></div>
-            <div><span class="gb-balance__label">Surplus</span> <strong id="gb-gap" data-sign="even">+0.0 GW</strong></div>
-          </div>
-
-          <div class="gb-controls">
-            <div class="gb-control">
-              <label class="gb-control__name" for="gb-gas">Gas power stations <kbd>Q</kbd> <kbd>A</kbd></label>
-              <input type="range" id="gb-gas" min="0" max="26" step="0.5" value="15">
-              <p class="gb-control__out" id="gb-gas-out"></p>
-              <p class="gb-control__hint">Big but slow: they take a few seconds to ramp, so start early.</p>
-            </div>
-            <div class="gb-control">
-              <label class="gb-control__name" for="gb-hydro">Pumped hydro <kbd>W</kbd> <kbd>S</kbd></label>
-              <input type="range" id="gb-hydro" min="-2" max="2" step="0.25" value="0">
-              <div class="gb-range-ends" aria-hidden="true"><span>Pump</span><span>Generate</span></div>
-              <p class="gb-control__out" id="gb-hydro-out"></p>
-              <span class="gb-meter gb-meter--storage" id="gb-reservoir" role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="Reservoir"></span>
-              <p class="gb-control__hint">Fast, both ways, but the reservoir runs dry.</p>
-            </div>
-            <div class="gb-control">
-              <span class="gb-control__name">Gas peaker <kbd>E</kbd></span>
-              <button type="button" class="gb-toggle" id="gb-peaker" aria-pressed="false">Peaker 2.5 GW</button>
-              <p class="gb-control__out" id="gb-peaker-out"></p>
-              <p class="gb-control__hint">Quick to start, and the dirtiest power on the grid.</p>
-            </div>
-            <div class="gb-control">
-              <label class="gb-control__name" for="gb-wind">Wind farms</label>
-              <input type="range" id="gb-wind" min="0" max="100" step="5" value="100">
-              <p class="gb-control__out" id="gb-wind-out"></p>
-              <p class="gb-control__hint">Turn them down only when there is more power than anyone needs.</p>
-            </div>
-            <div class="gb-control gb-control--auto">
-              <span class="gb-control__name">Battery <span class="gb-auto">automatic</span></span>
-              <span class="gb-meter gb-meter--battery" id="gb-battery" role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="Battery charge"></span>
-              <p class="gb-control__out" id="gb-battery-out"></p>
-              <p class="gb-control__hint">Answers the frequency by itself, up to 1 GW, until it runs out.</p>
-            </div>
-          </div>
-
-          <figure class="gb-chart">
-            <canvas id="gb-chart" role="img" aria-label="Demand and supply through the day, with the forecast for the hours ahead"></canvas>
-            <figcaption class="gb-legend">
-              <span><i style="--c:var(--fuel-nuclear)"></i>Nuclear</span>
-              <span><i style="--c:var(--fuel-wind)"></i>Wind</span>
-              <span><i style="--c:var(--fuel-solar)"></i>Solar</span>
-              <span><i style="--c:var(--fuel-gas)"></i>Gas</span>
-              <span><i style="--c:var(--fuel-other)"></i>Peaker</span>
-              <span><i style="--c:var(--fuel-imports)"></i>Hydro and battery</span>
-              <span><i class="gb-legend__line"></i>Demand</span>
-              <span><i class="gb-legend__line gb-legend__line--dashed"></i>Forecast demand</span>
-              <span><i class="gb-legend__line gb-legend__line--dashed gb-legend__line--wind"></i>Forecast nuclear, wind and solar</span>
-            </figcaption>
-          </figure>
-
-          <ol class="gb-log" id="gb-log" aria-label="Control room messages"></ol>
-          <p class="visually-hidden" id="gb-announce" aria-live="polite"></p>
-
-          <section class="gb-results" id="gb-results" aria-live="polite" hidden></section>
-
-          <details class="gb-howto">
-            <summary>How to play</summary>
-            <ul>
-              <li>A whole day runs in three minutes. Score comes from every second the frequency stays close to
-                50 Hz, and is highest within 0.05 Hz of it.</li>
-              <li>The gap between the two dashed lines on the chart is roughly what gas and hydro will need to cover.
-                Gas ramps slowly, so move it before that gap moves.</li>
-              <li>Use pumped hydro for the quick corrections, and pump water back up when there is spare power.</li>
-              <li>Past 49.5 or 50.5 Hz, protection acts on its own: it cuts customers off or trips generators, and costs
-                you points. If it has to act three times, or the frequency reaches 49 or 51 Hz, the grid blacks out.</li>
-              <li>Gas emissions are taken off your score at the end, so do not run more than you need.</li>
-              <li>Keys: <kbd>Q</kbd>/<kbd>A</kbd> gas up and down, <kbd>W</kbd>/<kbd>S</kbd> hydro, <kbd>E</kbd> peaker,
-                <kbd>P</kbd> pause.</li>
-            </ul>
-            <p>This is a game, much simpler than the real grid, but the ideas are the real ones: Great Britain's grid
-              runs at 50 Hz and must stay between 49.8 and 50.2 Hz in normal operation, and its control room really does
-              plan for the surge of kettles at half-time.</p>
-          </details>
-        </article>
-
-        <article class="game-card" id="tic-tac-toe">
-          <h2 class="game-card__title">Tic-tac-toe</h2>
-          <p class="game-card__lede">Get three in a row before the other side does. Play the computer, or someone next to
-            you on the same screen. On hard, a draw is the best you can do.</p>
-
-          <div class="gb-setup">
-            <fieldset class="gb-levels">
-              <legend class="gb-levels__legend">Opponent</legend>
-              <label class="gb-level"><input type="radio" name="ttt-mode" value="easy"> <span>Easy</span></label>
-              <label class="gb-level"><input type="radio" name="ttt-mode" value="medium" checked> <span>Medium</span></label>
-              <label class="gb-level"><input type="radio" name="ttt-mode" value="hard"> <span>Hard</span></label>
-              <label class="gb-level"><input type="radio" name="ttt-mode" value="two"> <span>Two players</span></label>
-            </fieldset>
-            <button type="button" class="gb-button" id="ttt-again">Restart round</button>
-          </div>
-
-          <p class="ttt-status" id="ttt-status" role="status"></p>
-
-          <div class="ttt-board" role="group" aria-label="Tic-tac-toe board">
-            <button type="button" class="ttt-cell"></button>
-            <button type="button" class="ttt-cell"></button>
-            <button type="button" class="ttt-cell"></button>
-            <button type="button" class="ttt-cell"></button>
-            <button type="button" class="ttt-cell"></button>
-            <button type="button" class="ttt-cell"></button>
-            <button type="button" class="ttt-cell"></button>
-            <button type="button" class="ttt-cell"></button>
-            <button type="button" class="ttt-cell"></button>
-          </div>
-
-          <dl class="ttt-score">
-            <div><dt id="ttt-label-x">You (X)</dt><dd id="ttt-score-x">0</dd></div>
-            <div><dt>Draws</dt><dd id="ttt-score-draw">0</dd></div>
-            <div><dt id="ttt-label-o">Computer (O)</dt><dd id="ttt-score-o">0</dd></div>
-          </dl>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
   </main>
@@ -345,14 +203,11 @@
     </footer>
   </div>
 
-  <script src="/js/header.js?v=20261124-1"></script>
+  <script src="/js/header.js?v=20261129-1"></script>
   <script src="/js/footer.js?v=20260806-1"></script>
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
   <script src="/js/aos-setup.js?v=20260827-2" defer></script>
-
-  <script type="module" src="/js/grid-balancer.js?v=20261124-1"></script>
-  <script type="module" src="/js/tic-tac-toe.js?v=20261129-1"></script>
 
   <script src="/js/backtotop.js?v=20260829-1" defer></script>
   <script src="/js/assistant-loader.js?v=20260915-1" defer></script>

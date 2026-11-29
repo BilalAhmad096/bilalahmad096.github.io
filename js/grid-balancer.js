@@ -1,6 +1,6 @@
 // js/grid-balancer.js
 //
-// Grid Balancer on /games/: the drawing and the controls. The model, the day's
+// Grid Balancer on /games/grid-balancer/: the drawing and the controls. The model, the day's
 // weather and the scoring live in lib/grid-balancer.js and are tested there.
 
 import {
@@ -273,7 +273,7 @@ function init(root) {
       try { localStorage.setItem(bestKey, String(s.score)); } catch { /* private mode */ }
     }
 
-    const title = document.createElement('h3');
+    const title = document.createElement('h2');
     title.className = 'gb-results__title';
     title.textContent = s.blackout ? `Blackout at ${clock(s.hour)}` : 'You kept the lights on';
 
@@ -307,7 +307,7 @@ function init(root) {
     share.addEventListener('click', async () => {
       const text = `Grid Balancer · ${LEVELS[key].label} day · ${formatDate(today)}\n`
         + `${s.blackout ? `Blackout at ${clock(s.hour)}` : 'Lights kept on'} · ${s.score.toLocaleString('en-GB')} points · `
-        + `${Math.round(s.inBand * 100)}% in band\nhttps://mintorian.com/games/`;
+        + `${Math.round(s.inBand * 100)}% in band\nhttps://mintorian.com/games/grid-balancer/`;
       try {
         await navigator.clipboard.writeText(text);
         share.textContent = 'Copied';

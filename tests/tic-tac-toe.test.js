@@ -1,4 +1,4 @@
-// Tic-tac-toe on /games/: the rules and the computer player in
+// Tic-tac-toe on /games/tic-tac-toe/: the rules and the computer player in
 // js/lib/tic-tac-toe.js, and the page that carries them.
 
 import { test } from 'node:test';
@@ -77,12 +77,24 @@ test('every level only ever plays a free cell, and an unknown level is refused',
   assert.throws(() => chooseMove(board, 'O', 'expert'), /unknown level/);
 });
 
-test('the games page carries the board', () => {
-  const games = readFileSync(new URL('../games/index.html', import.meta.url), 'utf8');
-  assert.match(games, /id="tic-tac-toe"/);
-  assert.match(games, /src="\/js\/tic-tac-toe\.js\?v=/);
-  assert.equal(games.match(/class="ttt-cell"/g).length, 9);
+test('the game has its own page', () => {
+  const page = readFileSync(new URL('../games/tic-tac-toe/index.html', import.meta.url), 'utf8');
+  assert.match(page, /id="tic-tac-toe"/);
+  assert.match(page, /src="\/js\/tic-tac-toe\.js\?v=/);
+  assert.equal(page.match(/class="ttt-cell"/g).length, 9);
   for (const mode of ['easy', 'medium', 'hard', 'two']) {
-    assert.ok(games.includes(`name="ttt-mode" value="${mode}"`), mode);
+    assert.ok(page.includes(`name="ttt-mode" value="${mode}"`), mode);
   }
+});
+
+test('the games page lists each game once and plays neither itself', () => {
+  const games = readFileSync(new URL('../games/index.html', import.meta.url), 'utf8');
+  assert.equal(games.match(/<article /g).length, 2);
+  for (const slug of ['grid-balancer', 'tic-tac-toe']) {
+    assert.equal(games.split(`href="/games/${slug}/"`).length - 1, 1, slug);
+    const page = readFileSync(new URL(`../games/${slug}/index.html`, import.meta.url), 'utf8');
+    assert.match(page, /<a href="\/games\/">/);
+    assert.equal(page.match(/<h1 /g).length, 1);
+  }
+  assert.doesNotMatch(games, /type="module"/);
 });

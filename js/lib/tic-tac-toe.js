@@ -1,6 +1,6 @@
 // js/lib/tic-tac-toe.js
 //
-// The rules and the computer player behind tic-tac-toe on /games/. No DOM, so
+// The rules and the computer player behind tic-tac-toe on /games/tic-tac-toe/. No DOM, so
 // it can be tested on its own; js/tic-tac-toe.js draws the board.
 //
 // A board is nine cells, row by row, each 'X', 'O' or null.

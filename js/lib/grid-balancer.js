@@ -1,6 +1,6 @@
 // js/lib/grid-balancer.js
 //
-// The model behind Grid Balancer on /games/. A day on a simplified grid runs
+// The model behind Grid Balancer on /games/grid-balancer/. A day on a simplified grid runs
 // in three minutes: demand follows a weekday shape, wind and sun come and go,
 // and the player dispatches gas, pumped hydro and a fast peaker to keep the
 // frequency near 50 Hz. A battery answers frequency on its own, as the fast

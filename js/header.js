@@ -3,7 +3,7 @@
     .replace(/\/index\.html$/i, '/')
     .replace(/\.html$/i, '/');
 
-  if (/^\/(experience|publications|research|updates|tools|games)$/i.test(cleanPath)) {
+  if (/^\/(experience|publications|research|updates|tools|games(?:\/[a-z-]+)?)$/i.test(cleanPath)) {
     cleanPath += '/';
   }
 

@@ -1,4 +1,4 @@
-// Grid Balancer on /games/: the model in js/lib/grid-balancer.js, and the
+// Grid Balancer on /games/grid-balancer/: the model in js/lib/grid-balancer.js, and the
 // page wiring that makes it reachable the way the Tools page is.
 
 import { test } from 'node:test';
@@ -148,14 +148,14 @@ test('clock formats grid hours', () => {
   assert.equal(clock(24), '23:59');
 });
 
-test('the games page carries the game, and the updates page links to it', () => {
-  const games = readFileSync(new URL('../games/index.html', import.meta.url), 'utf8');
-  assert.match(games, /<body class="page-games">/);
-  assert.match(games, /id="grid-balancer"/);
-  assert.match(games, /<link rel="canonical" href="https:\/\/mintorian\.com\/games\/" \/>/);
-  assert.match(games, /src="\/js\/grid-balancer\.js\?v=/);
+test('the game has its own page, and the updates page links to it', () => {
+  const page = readFileSync(new URL('../games/grid-balancer/index.html', import.meta.url), 'utf8');
+  assert.match(page, /<body class="page-games">/);
+  assert.match(page, /id="grid-balancer"/);
+  assert.match(page, /<link rel="canonical" href="https:\/\/mintorian\.com\/games\/grid-balancer\/" \/>/);
+  assert.match(page, /src="\/js\/grid-balancer\.js\?v=/);
   const updates = readFileSync(new URL('../updates/index.html', import.meta.url), 'utf8');
-  assert.match(updates, /<a href="\/games\/">/);
+  assert.match(updates, /<a href="\/games\/grid-balancer\/">/);
   const header = readFileSync(new URL('../js/header.js', import.meta.url), 'utf8');
   assert.match(header, /page-games/);
 });

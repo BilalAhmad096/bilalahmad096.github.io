@@ -1,5 +1,6 @@
 /* =====================================================
-   Games page (/games/): Grid Balancer and tic-tac-toe.
+   Games: the list on /games/, and Grid Balancer and
+   tic-tac-toe on pages of their own below it.
    Built on the site tokens in custom.css, and on the
    fuel colours the GB grid panel on the home page uses.
 ===================================================== */
@@ -20,12 +21,41 @@
   padding:24px;
 }
 
-.game-card__title{
-  margin:0 0 6px;
-  font-family:linetoBold, system-ui;
-  font-size:22px;
-  color:var(--ink);
+/* The list: each article is one link, stretched over the whole card. */
+.game-item__link{
+  color:inherit;
+  text-decoration:none;
 }
+
+.game-item__link::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:var(--radius-md);
+}
+
+.game-item__link:focus-visible{ outline:none; }
+.game-item__link:focus-visible::after{ box-shadow:inset 0 0 0 2px var(--accent); }
+
+.game-item__text{
+  margin:6px 0 0;
+  color:var(--ink-muted);
+  font-size:15px;
+  line-height:1.55;
+}
+
+/* On each game's page, the way back to the list. */
+.game-back{
+  margin:0 0 8px;
+  font-size:15px;
+}
+
+.game-back a{
+  color:var(--accent);
+  text-decoration:none;
+}
+
+.game-back a:hover{ text-decoration:underline; }
 
 .game-card__lede{
   margin:0 0 20px;
@@ -492,8 +522,6 @@
 /* =====================================================
    Tic-tac-toe
 ===================================================== */
-.game-card + .game-card{ margin-top:24px; }
-
 .ttt-status{
   margin:18px 0 12px;
   text-align:center;

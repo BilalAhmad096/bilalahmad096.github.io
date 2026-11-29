@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tic-tac-toe | Bilal Ahmad</title>
+  <meta name="description" content="Play tic-tac-toe against the computer at three levels, the hardest of which cannot be beaten, or against a friend on the same screen." />
+  <link rel="canonical" href="https://mintorian.com/games/tic-tac-toe/" />
+
+  <!-- Favicon / App Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/image/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/image/web-app-manifest-192x192.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/image/favicon-96x96.png">
+  <link rel="manifest" href="/image/site.webmanifest">
+  <link rel="shortcut icon" href="/image/favicon.ico">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJW7EH9XYS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-WJW7EH9XYS');
+  </script>
+
+  <link rel="stylesheet" href="/css/styles.css?v=20260903-1">
+  <link rel="stylesheet" href="/css/custom.css?v=20260917-1">
+  <link rel="stylesheet" href="/css/games.css?v=20261129-2">
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bilal Ahmad" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:title" content="Tic-tac-toe | Bilal Ahmad" />
+  <meta property="og:description" content="Play tic-tac-toe against the computer at three levels, the hardest of which cannot be beaten, or against a friend on the same screen." />
+  <meta property="og:url" content="https://mintorian.com/games/tic-tac-toe/" />
+  <meta property="og:image" content="https://mintorian.com/image/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bilal Ahmad, PhD researcher in power systems and machine learning at the University of Bath" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@ahmadbilal096" />
+  <meta name="twitter:creator" content="@ahmadbilal096" />
+  <meta name="twitter:title" content="Tic-tac-toe | Bilal Ahmad" />
+  <meta name="twitter:description" content="Play tic-tac-toe against the computer at three levels, the hardest of which cannot be beaten, or against a friend on the same screen." />
+  <meta name="twitter:image" content="https://mintorian.com/image/og-image.png" />
+  <meta name="twitter:image:alt" content="Bilal Ahmad, PhD researcher in power systems and machine learning at the University of Bath" />
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://mintorian.com/games/tic-tac-toe/#webpage",
+        "url": "https://mintorian.com/games/tic-tac-toe/",
+        "name": "Tic-tac-toe | Bilal Ahmad",
+        "description": "Play tic-tac-toe against the computer at three levels, the hardest of which cannot be beaten, or against a friend on the same screen.",
+        "isPartOf": {
+          "@id": "https://mintorian.com/#website"
+        },
+        "about": {
+          "@id": "https://mintorian.com/#person"
+        },
+        "breadcrumb": {
+          "@id": "https://mintorian.com/games/tic-tac-toe/#breadcrumb"
+        },
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://mintorian.com/games/tic-tac-toe/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mintorian.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Games",
+            "item": "https://mintorian.com/games/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Tic-tac-toe",
+            "item": "https://mintorian.com/games/tic-tac-toe/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="page-games">
+
+  <div id="header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container-wide">
+        <nav class="primary-nav" id="mainNav" aria-label="Primary">
+          <div class="nav-left">
+
+            <!-- Mobile Hamburger -->
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu brandLogos">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+
+          <ul class="nav-list" id="navMenu">
+          <li><a href="/" class="nav-link" data-nav="home">Home</a></li>
+          <li><a href="/experience/" class="nav-link" data-nav="experience">Experience</a></li>
+          <li><a href="/publications/" class="nav-link" data-nav="publications">Publications</a></li>
+          <li><a href="/research/" class="nav-link" data-nav="research">Research</a></li>
+          <li><a href="/updates/" class="nav-link" data-nav="updates">Updates</a></li>
+          </ul>
+
+          <ul class="brand-logos" id="brandLogos">
+          <li><a href="https://www.bath.ac.uk/" target="_blank" rel="noopener noreferrer"><img src="/image/bath-wordmark.png" alt="University of Bath"></a></li>
+          <li><a href="https://www.royalholloway.ac.uk/" target="_blank" rel="noopener noreferrer"><img src="/image/rhul.jpg" alt="Royal Holloway University of London"></a></li>
+          <li><a href="https://www.iitr.ac.in/" target="_blank" rel="noopener noreferrer"><img src="/image/iitr.png" alt="IIT Roorkee"></a></li>
+          <li><a href="https://www.rwth-aachen.de/" target="_blank" rel="noopener noreferrer"><img src="/image/rwth.png" alt="RWTH Aachen University"></a></li>
+          <li><a href="https://www.amu.ac.in/" target="_blank" rel="noopener noreferrer"><img src="/image/amu.jpg" alt="Aligarh Muslim University"></a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content">
+    <section class="section-games">
+      <div class="container">
+        <p class="game-back"><a href="/games/">← All games</a></p>
+        <h1 class="section-title" data-aos="fade-up">Tic-tac-toe</h1>
+
+        <article class="game-card" id="tic-tac-toe">
+          <p class="game-card__lede">Get three in a row before the other side does. Play the computer, or someone next to
+            you on the same screen. On hard, a draw is the best you can do.</p>
+
+          <div class="gb-setup">
+            <fieldset class="gb-levels">
+              <legend class="gb-levels__legend">Opponent</legend>
+              <label class="gb-level"><input type="radio" name="ttt-mode" value="easy"> <span>Easy</span></label>
+              <label class="gb-level"><input type="radio" name="ttt-mode" value="medium" checked> <span>Medium</span></label>
+              <label class="gb-level"><input type="radio" name="ttt-mode" value="hard"> <span>Hard</span></label>
+              <label class="gb-level"><input type="radio" name="ttt-mode" value="two"> <span>Two players</span></label>
+            </fieldset>
+            <button type="button" class="gb-button" id="ttt-again">Restart round</button>
+          </div>
+
+          <p class="ttt-status" id="ttt-status" role="status"></p>
+
+          <div class="ttt-board" role="group" aria-label="Tic-tac-toe board">
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+            <button type="button" class="ttt-cell"></button>
+          </div>
+
+          <dl class="ttt-score">
+            <div><dt id="ttt-label-x">You (X)</dt><dd id="ttt-score-x">0</dd></div>
+            <div><dt>Draws</dt><dd id="ttt-score-draw">0</dd></div>
+            <div><dt id="ttt-label-o">Computer (O)</dt><dd id="ttt-score-o">0</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer">
+    <footer class="site-footer">
+      <div class="container-wide">
+        <!-- Top row: collaborators' logos -->
+        <div class="footer-top">
+          <div class="footer-collab-row">
+            <span class="footer-label">Collaborators:</span>
+            <ul class=" footer-logos">
+              <li><a href="https://www.sandia.gov/" target="_blank" rel="noopener noreferrer"><img src="/image/Sandia.png" alt="Sandia National Laboratories"></a></li>
+              <li><a href="https://www.manchester.ac.uk/" target="_blank" rel="noopener noreferrer"><img src="/image/manchester.png" alt="University of Manchester"></a></li>
+              <li><a href="https://www.ed.ac.uk/" target="_blank" rel="noopener noreferrer"><img src="/image/Edinburgh.png" alt="University of Edinburgh"></a></li>
+              <li><a href="https://www.ukpowernetworks.co.uk/" target="_blank" rel="noopener noreferrer"><img src="/image/ukpn.png" alt="UK Power Networks"></a></li>
+              <li><a href="https://www.tneigroup.com/" target="_blank" rel="noopener noreferrer"><img src="/image/TNEI-logo.jpg" alt="TNEI Consultancy"></a></li>
+              <li><a href="https://www.psr-inc.com/" target="_blank" rel="noopener noreferrer"><img src="/image/psr-logo (2).jpeg" alt="PSR Inc."></a></li>
+            </ul>
+          </div>
+        </div>
+        <!-- Bottom row: Social Profiles -->
+        <div class="footer-bottom">
+          <div class="footer-right">
+            <a class="social" href="https://www.linkedin.com/in/mintorian" target="_blank" rel="noopener">
+              <img class="social-icon" src="/footer/icon-linkedin.svg" alt="LinkedIn">
+            </a>
+            <a class="social" href="https://github.com/BilalAhmad096" target="_blank" rel="noopener">
+              <img class="social-icon" src="/footer/icon-github.svg" alt="GitHub">
+            </a>
+            <a class="social" href="https://scholar.google.com/citations?user=Y-ShcXcAAAAJ" target="_blank" rel="noopener">
+              <img class="social-icon" src="/footer/icon-scholar.svg" alt="Google Scholar">
+            </a>
+            <a class="social" href="https://x.com/ahmadbilal096" target="_blank" rel="noopener">
+              <img class="social-icon" src="/footer/icon-x.svg" alt="X (Twitter)">
+            </a>
+            <a class="social" href="https://www.instagram.com/thebilalgram/" target="_blank" rel="noopener">
+              <img class="social-icon" src="/footer/icon-instagram.svg" alt="Instagram">
+            </a>
+            <a class="social" href="https://leetcode.com/u/mailboxforbilal/" target="_blank" rel="noopener">
+              <img class="social-icon" src="/footer/icon-leetcode.svg" alt="LeetCode">
+            </a>
+            <a class="social" href="https://www.hackerrank.com/profile/mailboxforbilal" target="_blank" rel="noopener">
+              <img class="social-icon" src="/footer/icon-hackerrank.svg" alt="HackerRank">
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/js/header.js?v=20261129-1"></script>
+  <script src="/js/footer.js?v=20260806-1"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script src="/js/aos-setup.js?v=20260827-2" defer></script>
+
+  <script type="module" src="/js/tic-tac-toe.js?v=20261129-1"></script>
+
+  <script src="/js/backtotop.js?v=20260829-1" defer></script>
+  <script src="/js/assistant-loader.js?v=20260915-1" defer></script>
+
+</body>
+</html>

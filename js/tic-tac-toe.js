@@ -1,6 +1,6 @@
 // js/tic-tac-toe.js
 //
-// Tic-tac-toe on /games/: the board and the turns. The rules and the computer
+// Tic-tac-toe on /games/tic-tac-toe/: the board and the turns. The rules and the computer
 // player live in lib/tic-tac-toe.js and are tested there.
 
 import { chooseMove, emptyBoard, other, outcome } from './lib/tic-tac-toe.js';

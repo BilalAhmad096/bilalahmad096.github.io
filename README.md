@@ -348,7 +348,10 @@ stays static with no key, no build step and no Worker in the path:
   rendered in separate blocks, labelled as such, and never added together.
 
 Each feed is settled independently, so the strip still renders on whichever ones
-answered. It re-reads every five minutes, but only while the tab is in front.
+answered. If the carbon API has no current reading, a dated notice takes the
+place of the headline number and the Elexon output stays up; the full panel comes
+back by itself on the next read after the feed does. It re-reads every five
+minutes, but only while the tab is in front.
 
 The seven fuel colours in `css/custom.css` are a validated categorical set: they
 were assigned in the fixed segment order used by `js/grid-now.js` and checked

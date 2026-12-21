@@ -125,6 +125,24 @@ export function readHistory(payload) {
 }
 
 /**
+ * Where to look for the last reading when the feed has none for now: the 13
+ * days to this moment, inside the 14 the API allows in one request.
+ */
+export function lastReadingUrl(now = Date.now()) {
+  const stamp = ms => `${new Date(ms).toISOString().slice(0, 16)}Z`;
+  return `${API_INTENSITY}/${stamp(now - 13 * 24 * 60 * 60 * 1000)}/${stamp(now)}`;
+}
+
+/**
+ * What a set of answers can draw. Any one live feed is enough for the panel;
+ * the stored record alone is not, because nothing in it is about right now.
+ */
+export function panelMode({ intensity, history, mix, metered }) {
+  if (intensity) return 'full';
+  return history?.length > 1 || mix || metered ? 'partial' : 'none';
+}
+
+/**
  * The stored record, rejected unless both halves are complete. A record printed
  * as the site's own claim is worth more scepticism than a feed reading: half a
  * pair, or a value that is not a number, means the block does not draw.
@@ -575,7 +593,7 @@ function renderMixTable(all) {
   return details;
 }
 
-function renderMetered(metered) {
+function renderMetered(metered, besideMix) {
   const block = element('div', 'grid-now__metered');
   block.append(element('p', 'grid-now__label',
     `Transmission-metered output, half hour from ${clockOf(metered.at)}`));
@@ -596,12 +614,36 @@ function renderMetered(metered) {
 
   block.append(element('p', 'grid-now__note',
     'Metered at transmission, so embedded solar and small wind sit outside these ' +
-    'totals, which is why they do not reconcile with the shares above.'));
+    `totals${besideMix ? ', which is why they do not reconcile with the shares above' : ''}.`));
 
   return block;
 }
 
-function renderFoot() {
+/** Stands where the hero number would, saying what is missing. */
+function renderCarbonNotice() {
+  const notice = element('p', 'grid-now__status',
+    'Carbon intensity is unavailable: its public feed has no current reading.');
+  notice.setAttribute('role', 'status');
+  return notice;
+}
+
+/**
+ * Dates the gap. Added after the panel is drawn, so a feed already in trouble
+ * cannot hold up the ones that answered; if it says nothing, the notice stands.
+ */
+async function dateCarbonNotice(notice) {
+  try {
+    const last = readHistory(await getJson(lastReadingUrl())).at(-1);
+    if (last) {
+      notice.append(
+        ` The last one was for the half hour from ${clockOf(last.at)}, ${dayOf(last.at)}.`);
+    }
+  } catch (error) {
+    console.warn('Last carbon reading unavailable:', error.message);
+  }
+}
+
+function renderFoot(carbonLive) {
   const foot = element('p', 'grid-now__foot');
   foot.append(document.createTextNode('Live from '));
 
@@ -614,10 +656,13 @@ function renderFoot() {
     link.rel = 'noopener noreferrer';
   });
 
-  foot.append(carbon);
-  foot.append(document.createTextNode(' and '));
+  if (carbonLive) {
+    foot.append(carbon);
+    foot.append(document.createTextNode(' and '));
+  }
   foot.append(elexon);
-  foot.append(document.createTextNode('. Both settle on the half hour.'));
+  foot.append(document.createTextNode(
+    carbonLive ? '. Both settle on the half hour.' : ', which settles on the half hour.'));
   return foot;
 }
 
@@ -628,25 +673,33 @@ function renderMessage(root, message) {
 function render(root, { intensity, history, records, mix, metered }) {
   const fragment = document.createDocumentFragment();
 
+  const notice = intensity ? null : renderCarbonNotice();
+  const carbonLive = Boolean(intensity || mix || history.length > 1);
+
   const top = element('div', 'grid-now__top');
-  top.append(renderHero(intensity));
+  top.append(notice || renderHero(intensity));
   const spark = renderSpark(history);
   if (spark) top.append(spark);
   fragment.append(top);
 
   // Beside the hero and the 24-hour line, where the reader is already looking
   // at intensity, rather than after the fuel and metering blocks.
-  if (records) fragment.append(renderRecords(records));
+  // With no carbon reading at all, the live output leads and the record follows.
+  if (records && carbonLive) fragment.append(renderRecords(records));
   if (mix) fragment.append(renderMix(mix));
-  if (metered) fragment.append(renderMetered(metered));
-  fragment.append(renderFoot());
+  if (metered) fragment.append(renderMetered(metered, Boolean(mix)));
+  if (records && !carbonLive) fragment.append(renderRecords(records));
+  fragment.append(renderFoot(carbonLive));
 
   root.replaceChildren(fragment);
+  if (notice) dateCarbonNotice(notice);
 }
 
 /**
  * Each feed is settled separately: the strip is worth showing on whichever ones
- * answered, and Elexon going quiet should not blank the mix.
+ * answered. Elexon going quiet should not blank the mix, and the carbon API going
+ * quiet should not blank Elexon. The full panel returns on the next read after
+ * the carbon feed does.
  */
 async function load(root) {
   const historyUrl = `${API_INTENSITY}/${new Date().toISOString().slice(0, 19)}Z/pt24h`;
@@ -662,19 +715,20 @@ async function load(root) {
 
   const valueOf = result => (result.status === 'fulfilled' ? result.value : null);
 
-  const intensity = readIntensity(valueOf(intensityResult));
-  if (!intensity) {
-    renderMessage(root, 'The grid feeds are not answering right now.');
-    return;
-  }
-
-  render(root, {
-    intensity,
+  const readings = {
+    intensity: readIntensity(valueOf(intensityResult)),
     history: readHistory(valueOf(historyResult)),
     records: readRecords(valueOf(recordsResult)),
     mix: foldMix(valueOf(mixResult)?.data?.generationmix),
     metered: foldElexon(valueOf(elexonResult))
-  });
+  };
+
+  if (panelMode(readings) === 'none') {
+    renderMessage(root, 'The grid feeds are not answering right now.');
+    return;
+  }
+
+  render(root, readings);
 }
 
 function init() {

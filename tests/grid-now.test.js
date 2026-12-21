@@ -8,7 +8,9 @@ import {
   formatShare,
   REFRESH_FLOOR_MS,
   dueForRefresh,
+  lastReadingUrl,
   nearestIndex,
+  panelMode,
   readHistory,
   readRecords,
   readIntensity,
@@ -241,6 +243,33 @@ test("a tab returned to is read again, one flicked past is not", () => {
   assert.equal(dueForRefresh(now - REFRESH_FLOOR_MS + 1, now), false);
   assert.equal(dueForRefresh(now - REFRESH_FLOOR_MS, now), true);
   assert.equal(dueForRefresh(now - 20 * 60 * 1000, now), true, "a tab left open for 20 minutes");
+});
+
+test("a carbon outage leaves the panel up on whatever else answered", () => {
+  // The answers of 2026-12-21: a 500 for now, {"data":[]} for the past 24
+  // hours, {} for the mix, and Elexon as normal.
+  const outage = {
+    intensity: readIntensity(null),
+    history: readHistory({ data: [] }),
+    mix: foldMix({}.data?.generationmix),
+    metered: foldElexon(elexonPayload)
+  };
+  assert.equal(panelMode(outage), "partial");
+  assert.equal(panelMode({ ...outage, metered: null }), "none");
+  assert.equal(panelMode({ ...outage, metered: null, mix: foldMix(mixPayload) }), "partial");
+
+  // Nothing latches: the feed's return is enough to bring the full panel back.
+  assert.equal(panelMode({ ...outage, intensity: readIntensity(intensityPayload) }), "full");
+});
+
+test("a stored record alone is not a live panel", () => {
+  assert.equal(panelMode({ intensity: null, history: [], mix: null, metered: null,
+    records: readRecords(recordsFile) }), "none");
+});
+
+test("the search for the last reading stays inside the API's 14-day limit", () => {
+  assert.equal(lastReadingUrl(Date.parse("2026-12-21T21:09:42Z")),
+    "https://api.carbonintensity.org.uk/intensity/2026-12-08T21:09Z/2026-12-21T21:09Z");
 });
 
 test("a line needs two points", () => {
